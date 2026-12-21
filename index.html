@@ -808,15 +808,35 @@
         }
         @media (max-width: 900px) {
             .ask-ai-grid { grid-template-columns: repeat(2, 1fr); }
-            .stack-stage { height: auto; }
-            .stack-viewport { position: relative; height: auto; overflow: visible; }
-            .stack-deck { height: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+            .stack-stage { height: auto !important; }
+            .stack-viewport { position: relative !important; height: auto !important; overflow: visible !important; }
+            .stack-deck { height: auto !important; display: flex; flex-direction: column; gap: 2rem; }
             .stack-item {
-                position: relative;
-                opacity: 1;
-                transform: none;
-                pointer-events: auto;
-                grid-template-columns: 1fr;
+                position: relative !important;
+                inset: auto !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                pointer-events: auto !important;
+                grid-template-columns: 1fr !important;
+                gap: 0.6rem;
+            }
+            .stack-side {
+                opacity: 1 !important;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .stack-side.right { text-align: left; }
+            .stack-side strong { margin-top: 0; }
+            .stack-media {
+                aspect-ratio: 16 / 10;
+                max-height: none;
+            }
+            .stack-pill {
+                top: 0.75rem;
+                padding: 0.32rem 0.75rem 0.32rem 0.38rem;
+                font-size: 0.72rem;
             }
             .stack-progress-dots { display: none; }
         }
@@ -2246,7 +2266,17 @@
         let stackRaf = null;
 
         function computeTargetProgress() {
-            if (window.innerWidth <= 900) return;
+            if (window.innerWidth <= 900) {
+                stackItems.forEach(item => {
+                    item.style.transform = '';
+                    item.style.filter = '';
+                    item.style.opacity = '';
+                    item.style.pointerEvents = '';
+                    item.style.zIndex = '';
+                    item.querySelectorAll('.stack-side').forEach(s => { s.style.opacity = ''; });
+                });
+                return;
+            }
             const rect = stackStage.getBoundingClientRect();
             const scrollable = stackStage.offsetHeight - window.innerHeight;
             const raw = scrollable > 0 ? -rect.top / scrollable : 0;
@@ -2255,6 +2285,10 @@
         }
 
         function renderStackFrame() {
+            if (window.innerWidth <= 900) {
+                stackRaf = null;
+                return;
+            }
             smoothProg += (targetProg - smoothProg) * 0.14;
             if (Math.abs(targetProg - smoothProg) < 0.001) smoothProg = targetProg;
 
