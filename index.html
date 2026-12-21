@@ -2750,5 +2750,26 @@
         document.getElementById('close-menu-btn').addEventListener('click', () => mobileNav.classList.remove('open'));
         document.querySelectorAll('.m-link').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
     </script>
+    <!-- Telegram Visit Notification -->
+    <script>
+        (() => {
+            const WORKER_URL = "https://odre-web-notif.odrework.workers.dev";
+            const key = "odre_notif_sent_" + location.pathname;
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, "1");
+
+            fetch(WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    event: "visit",
+                    path: location.pathname + location.search,
+                    referrer: document.referrer || "Direct",
+                    ua: navigator.userAgent,
+                }),
+                keepalive: true,
+            }).catch(() => {});
+        })();
+    </script>
 </body>
 </html>
