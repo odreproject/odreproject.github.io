@@ -134,65 +134,159 @@
             z-index: 2;
         }
 
-        /* Preloader */
-        .preloader {
+        /* Studio Agency Preloader */
+        .agency-preloader {
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: #060607;
+            background: rgba(6, 6, 7, 0.96);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            color: var(--ink);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: clamp(1.5rem, 4vw, 3rem);
-            transition: transform 0.9s var(--ease-out), opacity 0.6s ease;
+            transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
         }
-        .preloader.done {
+        .agency-preloader::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -48px;
+            height: 48px;
+            pointer-events: none;
+            background: linear-gradient(to bottom, rgba(6, 6, 7, 0.72), transparent);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            mask-image: linear-gradient(to bottom, #000, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+        }
+        .agency-preloader.done {
             transform: translateY(-100%);
-            opacity: 0.95;
             pointer-events: none;
         }
-        .preloader-top {
+        .agency-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--muted);
         }
-        .preloader-center {
+        .agency-center {
             display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1rem;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            text-align: center;
         }
-        .preloader-word {
+        .agency-wordmark-wrap {
+            overflow: hidden;
+            padding: 0.15rem 0;
+        }
+        .agency-wordmark {
             font-family: var(--font-display);
-            font-size: clamp(2.5rem, 7vw, 6rem);
-            font-weight: 600;
+            font-size: clamp(2.8rem, 8.5vw, 7rem);
+            font-weight: 500;
             letter-spacing: -0.05em;
-            line-height: 0.95;
+            line-height: 0.98;
+            display: block;
+            transform: translateY(110%);
+            animation: agencyReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
         }
-        .preloader-count {
+        .agency-sub {
             font-family: var(--font-mono);
-            font-size: clamp(2rem, 5vw, 4.5rem);
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
             color: var(--muted);
-            font-variant-numeric: tabular-nums;
+            opacity: 0;
+            animation: agencyFade 0.7s ease 0.45s forwards;
         }
-        .preloader-bar {
-            width: 100%;
+        .agency-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .agency-line-wrap {
+            flex: 1;
             height: 1px;
-            background: var(--border);
+            background: rgba(255, 255, 255, 0.1);
             position: relative;
             overflow: hidden;
+            margin-bottom: 0.55rem;
         }
-        .preloader-bar-fill {
+        .agency-line-fill {
             position: absolute;
-            left: 0; top: 0; bottom: 0;
+            inset: 0;
+            right: auto;
             width: 0%;
             background: var(--ink);
-            transition: width 0.08s linear;
+            transition: width 0.12s linear;
+        }
+        .agency-count {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            min-width: 3.2ch;
+            text-align: right;
+        }
+        @keyframes agencyReveal {
+            to { transform: translateY(0); }
+        }
+        @keyframes agencyFade {
+            to { opacity: 1; }
+        }
+
+        /* Persistent Bottom Progressive Blur (Cosmos style) */
+        .bottom-blur {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 72px;
+            z-index: 350;
+            pointer-events: none;
+            background: linear-gradient(to top, rgba(10, 10, 11, 0.78) 0%, rgba(10, 10, 11, 0.35) 60%, transparent 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.9) 55%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.9) 55%, transparent 100%);
+        }
+
+        /* Animated Rainbow Gradient Stroke Buttons */
+        @property --btn-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes spinStroke {
+            to { --btn-angle: 360deg; }
+        }
+        .nav-cta,
+        .btn-primary,
+        .view-all-btn {
+            background:
+                linear-gradient(#121214, #121214) padding-box,
+                conic-gradient(from var(--btn-angle), #ff9a56, #ff5ea8, #a78bfa, #60a5fa, #5eead4, #ff9a56) border-box !important;
+            border: 1.5px solid transparent !important;
+            color: var(--ink) !important;
+            animation: spinStroke 3.8s linear infinite;
+            box-shadow: 0 8px 24px -10px rgba(167, 139, 250, 0.35);
+        }
+        .nav-cta:hover,
+        .btn-primary:hover,
+        .view-all-btn:hover {
+            box-shadow: 0 12px 32px -8px rgba(96, 165, 250, 0.5);
         }
 
         /* Scroll Progress Bar */
@@ -568,28 +662,28 @@
         .marquee-track {
             display: flex;
             align-items: center;
-            gap: 3rem;
+            gap: 4rem;
             width: max-content;
-            animation: marquee 34s linear infinite;
+            animation: marquee 36s linear infinite;
         }
         .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-        .marquee-item {
-            font-family: var(--font-display);
-            font-size: 1.05rem;
-            font-weight: 500;
-            letter-spacing: -0.02em;
-            color: var(--muted);
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 3rem;
-            transition: color 0.2s ease;
+        .marquee-logo {
+            height: 40px;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+            opacity: 0.72;
+            filter: grayscale(100%) brightness(1.08);
+            transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s var(--ease-out);
+            flex-shrink: 0;
         }
-        .marquee-item:hover { color: var(--ink); }
-        .marquee-item::after {
-            content: '✦';
-            font-size: 0.6rem;
-            opacity: 0.35;
+        .marquee-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.08);
+        }
+        .marquee-logo.lg-round {
+            border-radius: 6px;
         }
         @keyframes marquee {
             from { transform: translateX(0); }
@@ -1591,20 +1685,28 @@
 </head>
 <body id="top">
 
-    <!-- Preloader -->
-    <div class="preloader" id="preloader">
-        <div class="preloader-top">
-            <span>audrey. — archive</span>
-            <span>Depok, ID</span>
+    <!-- Studio Agency Preloader -->
+    <div class="agency-preloader" id="agency-preloader">
+        <div class="agency-top">
+            <span>Muhammad Audrey</span>
+            <span>Portfolio — Depok, ID</span>
         </div>
-        <div class="preloader-center">
-            <div class="preloader-word">Visual<br>Storyteller</div>
-            <div class="preloader-count" id="preloader-count">00</div>
+        <div class="agency-center">
+            <div class="agency-wordmark-wrap">
+                <span class="agency-wordmark">odreproject</span>
+            </div>
+            <span class="agency-sub">Graphic Design · Digital Imaging · Motion</span>
         </div>
-        <div class="preloader-bar"><div class="preloader-bar-fill" id="preloader-fill"></div></div>
+        <div class="agency-bottom">
+            <div class="agency-line-wrap">
+                <div class="agency-line-fill" id="agency-line-fill"></div>
+            </div>
+            <div class="agency-count" id="agency-count">00</div>
+        </div>
     </div>
 
     <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="bottom-blur" aria-hidden="true"></div>
     <div class="cursor" id="cursor"></div>
 
     <div class="ambient-bg">
@@ -1692,19 +1794,19 @@
                             </div>
                             <div class="hero-stats">
                                 <div>
-                                    <div class="stat-num">100%</div>
+                                    <div class="stat-num" data-target="100" data-decimals="0" data-suffix="%">0%</div>
                                     <div class="stat-lbl">IG Growth (Persija)</div>
                                 </div>
                                 <div>
-                                    <div class="stat-num">5.5M+</div>
+                                    <div class="stat-num" data-target="5.5" data-decimals="1" data-suffix="M+">0.0M+</div>
                                     <div class="stat-lbl">TikTok &amp; YT Views</div>
                                 </div>
                                 <div>
-                                    <div class="stat-num">18+</div>
+                                    <div class="stat-num" data-target="18" data-decimals="0" data-suffix="+">0+</div>
                                     <div class="stat-lbl">Client Campaigns</div>
                                 </div>
                                 <div>
-                                    <div class="stat-num">3.49</div>
+                                    <div class="stat-num" data-target="3.49" data-decimals="2" data-suffix="">0.00</div>
                                     <div class="stat-lbl">DKV Bachelor GPA</div>
                                 </div>
                             </div>
@@ -1736,34 +1838,40 @@
             </div>
         </section>
 
-        <!-- Client Marquee -->
+        <!-- Client Marquee (Logos) -->
         <div class="marquee-wrap" aria-label="Selected clients">
             <div class="marquee-track">
-                <span class="marquee-item">Persija Esports</span>
-                <span class="marquee-item">AURA Esports</span>
-                <span class="marquee-item">Arcade Aces</span>
-                <span class="marquee-item">Mineski Global</span>
-                <span class="marquee-item">Free Fire</span>
-                <span class="marquee-item">PUBG Mobile</span>
-                <span class="marquee-item">POCO</span>
-                <span class="marquee-item">TECNO</span>
-                <span class="marquee-item">STUN.GG</span>
-                <span class="marquee-item">Persija FC</span>
-                <span class="marquee-item">Sentra Gamers</span>
-                <span class="marquee-item">IBL</span>
+                <img class="marquee-logo" src="./logos/persija-esports.png" alt="Persija Esports">
+                <img class="marquee-logo" src="./logos/aura-esports.png" alt="AURA Esports">
+                <img class="marquee-logo lg-round" src="./logos/arcade-aces.png" alt="Arcade Aces">
+                <img class="marquee-logo" src="./logos/mineski-global.png" alt="Mineski Global">
+                <img class="marquee-logo" src="./logos/free-fire.png" alt="Free Fire">
+                <img class="marquee-logo" src="./logos/pubg-mobile.png" alt="PUBG Mobile">
+                <img class="marquee-logo" src="./logos/honor-of-kings.png" alt="Honor of Kings">
+                <img class="marquee-logo" src="./logos/garena.png" alt="Garena">
+                <img class="marquee-logo lg-round" src="./logos/poco.jpg" alt="POCO">
+                <img class="marquee-logo lg-round" src="./logos/tecno.jpg" alt="TECNO">
+                <img class="marquee-logo lg-round" src="./logos/realme.png" alt="realme">
+                <img class="marquee-logo" src="./logos/sukro.png" alt="Sukro">
+                <img class="marquee-logo" src="./logos/persija-fc.png" alt="Persija FC">
+                <img class="marquee-logo" src="./logos/persipura.png" alt="Persipura">
+                <img class="marquee-logo" src="./logos/ibl.png" alt="IBL">
                 <!-- Duplicate for seamless loop -->
-                <span class="marquee-item">Persija Esports</span>
-                <span class="marquee-item">AURA Esports</span>
-                <span class="marquee-item">Arcade Aces</span>
-                <span class="marquee-item">Mineski Global</span>
-                <span class="marquee-item">Free Fire</span>
-                <span class="marquee-item">PUBG Mobile</span>
-                <span class="marquee-item">POCO</span>
-                <span class="marquee-item">TECNO</span>
-                <span class="marquee-item">STUN.GG</span>
-                <span class="marquee-item">Persija FC</span>
-                <span class="marquee-item">Sentra Gamers</span>
-                <span class="marquee-item">IBL</span>
+                <img class="marquee-logo" src="./logos/persija-esports.png" alt="Persija Esports">
+                <img class="marquee-logo" src="./logos/aura-esports.png" alt="AURA Esports">
+                <img class="marquee-logo lg-round" src="./logos/arcade-aces.png" alt="Arcade Aces">
+                <img class="marquee-logo" src="./logos/mineski-global.png" alt="Mineski Global">
+                <img class="marquee-logo" src="./logos/free-fire.png" alt="Free Fire">
+                <img class="marquee-logo" src="./logos/pubg-mobile.png" alt="PUBG Mobile">
+                <img class="marquee-logo" src="./logos/honor-of-kings.png" alt="Honor of Kings">
+                <img class="marquee-logo" src="./logos/garena.png" alt="Garena">
+                <img class="marquee-logo lg-round" src="./logos/poco.jpg" alt="POCO">
+                <img class="marquee-logo lg-round" src="./logos/tecno.jpg" alt="TECNO">
+                <img class="marquee-logo lg-round" src="./logos/realme.png" alt="realme">
+                <img class="marquee-logo" src="./logos/sukro.png" alt="Sukro">
+                <img class="marquee-logo" src="./logos/persija-fc.png" alt="Persija FC">
+                <img class="marquee-logo" src="./logos/persipura.png" alt="Persipura">
+                <img class="marquee-logo" src="./logos/ibl.png" alt="IBL">
             </div>
         </div>
 
@@ -2134,24 +2242,52 @@
             { id: 20, title: "DI Poster 20", type: "Digital Imaging", img: "https://smooth-pink-rlxuv45e.edgeone.dev/imgi_41_836331647_18445296547124458_6197978331826553629_n.jpeg", desc: "Karya digital imaging poster personal oleh Muhammad Audrey. Masterpiece poster penutup dengan visual sinematik khas." }
         ];
 
-        // Preloader
-        const preloader = document.getElementById('preloader');
-        const preCount = document.getElementById('preloader-count');
-        const preFill = document.getElementById('preloader-fill');
-        let progress = 0;
-        const preTimer = setInterval(() => {
-            progress += Math.floor(Math.random() * 14) + 8;
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(preTimer);
+        // Studio Agency Preloader (3 seconds smooth eased)
+        const agencyLoader = document.getElementById('agency-preloader');
+        const agencyCount = document.getElementById('agency-count');
+        const agencyFill = document.getElementById('agency-line-fill');
+        const agencyDuration = 3000;
+        const agencyStart = performance.now();
+
+        // Animated Hero Stat Counters (0 -> target)
+        function runStatCounters() {
+            const counters = document.querySelectorAll('.hero-stats .stat-num[data-target]');
+            const duration = 1800;
+            const start = performance.now();
+
+            function tick(now) {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                counters.forEach(el => {
+                    const target = parseFloat(el.dataset.target);
+                    const decimals = parseInt(el.dataset.decimals || '0', 10);
+                    const suffix = el.dataset.suffix || '';
+                    el.textContent = (target * eased).toFixed(decimals) + suffix;
+                });
+                if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function tickAgencyLoader(now) {
+            const elapsed = now - agencyStart;
+            const t = Math.min(1, elapsed / agencyDuration);
+            const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+            const pct = Math.round(eased * 100);
+            agencyCount.textContent = String(pct).padStart(2, '0');
+            agencyFill.style.width = (eased * 100) + '%';
+
+            if (t < 1) {
+                requestAnimationFrame(tickAgencyLoader);
+            } else {
                 setTimeout(() => {
-                    preloader.classList.add('done');
+                    agencyLoader.classList.add('done');
                     document.body.classList.add('loaded');
+                    setTimeout(runStatCounters, 350);
                 }, 180);
             }
-            preCount.textContent = String(progress).padStart(2, '0');
-            preFill.style.width = progress + '%';
-        }, 45);
+        }
+        requestAnimationFrame(tickAgencyLoader);
 
         // Live Clock (Depok WIB)
         const clockEl = document.getElementById('live-clock');
